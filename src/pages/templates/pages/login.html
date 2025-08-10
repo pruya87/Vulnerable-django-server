@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% if mode == "unsafe" %}Unsafe Login{% else %}Secure Login{% endif %}</title>
+</head>
+<body>
+    <h1>{% if mode == "unsafe" %}Unsafe Login Page{% else %}Secure Login Page{% endif %}</h1>
+    
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+    
+    <form method="POST" action="">
+        {% csrf_token %}
+        <label for="username">Username:</label><br/>
+        <input type="text" name="username" id="username" required/><br/>
+        
+        <label for="password">Password:</label><br/>
+        <input type="password" name="password" id="password" required/><br/><br/>
+        
+        <input type="submit" value="Login" />
+    </form>
+    
+    <p>
+        {% if mode == "unsafe" %}
+            This is the <strong>unsafe</strong> login page for demonstration only.
+            <br/><a href="{% url 'login_safe' %}">Switch to safe login</a>
+        {% else %}
+            This is the <strong>safe</strong> login page.
+            <br/><a href="{% url 'login_unsafe' %}">Switch to unsafe login</a>
+        {% endif %}
+    </p>
+</body>
+</html>

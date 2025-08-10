@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+</head>
+<body>
+  <h1>Admin Dashboard</h1>
+  
+  <p>Total Users: {{ total_users }}</p>
+  <p>Active Sessions: {{ active_sessions }}</p>
+  <p>Server Uptime: {{ server_uptime }}</p>
+  <p>Pending Reports: {{ pending_reports }}</p>
+
+  <form method="post" action="{% url 'dump_db_safe' %}">
+    {% csrf_token %}
+    <button type="submit">Dump Users DB (Safe)</button>
+  </form>
+  
+  <form method="post" action="{% url 'dump_db_unsafe' %}">
+    {% csrf_token %}
+    <button type="submit">Dump Users DB (Unsafe)</button>
+  </form>
+  
+  {% if users %}
+    <h2>Users in DB:</h2>
+    <ul>
+  	{% for user in users %}
+  	  <li>{{ user.id }} - {{ user.username }}</li>
+  	{% endfor %}
+    </ul>
+  {% endif %}
+    
+    
+  <a href="{% url 'index' %}">Back to Home</a>
+</body>
+</html>

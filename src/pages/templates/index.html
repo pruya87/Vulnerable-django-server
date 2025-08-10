@@ -1,0 +1,24 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Index</title></head>
+<body>
+  <h1>Welcome, {{ username }}</h1>
+  <p><a href="{% url 'logout' %}">Logout</a></p>
+  
+  {% if user.is_staff %}
+  <a href="/admin-dashboard/">Admin Dashboard</a>
+  {% endif %}
+  
+  <form method="post" action="{% url 'switch_mode' 'safe' %}">
+  {% csrf_token %}
+  <button type="submit">Switch to Safe Mode</button>
+</form>
+
+<form method="post" action="{% url 'switch_mode' 'unsafe' %}">
+  {% csrf_token %}
+  <button type="submit">Switch to Unsafe Mode</button>
+</form>
+
+</body>
+</html>

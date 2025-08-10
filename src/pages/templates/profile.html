@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>User Profile - {{ profile_user.username }}</title>
+</head>
+<body>
+    <h1>Profile of {{ profile_user.username }}</h1>
+    
+    <p><strong>User ID:</strong> {{ profile_user.id }}</p>
+    <p><strong>Username:</strong> {{ profile_user.username }}</p>
+
+    <p><a href="{% url 'index' %}">Back to home</a></p>
+</body>
+</html>
